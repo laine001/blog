@@ -172,4 +172,3 @@ fetch
   })
 ```
 
-<git-talk />

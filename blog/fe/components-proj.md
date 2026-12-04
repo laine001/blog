@@ -42,4 +42,3 @@
 
 [文档 🏀](https://github.com/LAINE001/ikun-ui)
 
-<git-talk />

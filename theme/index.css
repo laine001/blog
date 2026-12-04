@@ -1,0 +1,36 @@
+/* 清新绿主题：覆盖 Rspress 默认蓝色 brand 色阶，影响全站链接/按钮/选中态 */
+:root {
+  --rp-c-brand: #10b981;
+  --rp-c-brand-light: #34d399;
+  --rp-c-brand-lighter: #a7f3d0;
+  --rp-c-brand-dark: #059669;
+  --rp-c-brand-darker: #047857;
+  --rp-c-brand-tint: #10b98129;
+
+  /* 首页标题渐变：深绿 → 浅绿，替代默认蓝→紫 */
+  --rp-home-hero-secondary-color: #6ee7b7;
+  --rp-home-hero-title-bg: linear-gradient(90deg, #059669 0%, #059669 30%, #6ee7b7 100%);
+
+  /* 首页背景氛围光：绿色调 */
+  --rp-home-background-bg: radial-gradient(42.12% 56.13% at 100% 0%, #10b9811a 0%, #fff0 100%),
+    radial-gradient(42.01% 79.63% at 52.86% 0%, #10b98133 0%, #fff0 100%),
+    radial-gradient(79.67% 58.09% at 0% 0%, #6ee7b733 0%, #fff0 100%),
+    #fff;
+}
+
+html.rp-dark {
+  --rp-home-background-bg: radial-gradient(42.12% 56.13% at 100% 0%, #064e3b 0%, #12121200 100%),
+    radial-gradient(55.81% 87.78% at 48.37% 0%, #000 0%, #12121200 89.55%),
+    radial-gradient(122.65% 88.24% at 0% 0%, #065f46 0%, #12121200 100%),
+    #121212;
+}
+
+/* 首页 hero 按钮：方形大圆角（覆盖默认的胶囊形 --rp-radius-large） */
+.rp-home-hero__actions .rp-home-hero__action {
+  border-radius: 20px;
+}
+
+/* 主按钮纯色填充，去掉渐变（标题渐变不受影响） */
+.rp-home-hero__actions .rp-button--brand {
+  background: var(--rp-c-brand-dark);
+}

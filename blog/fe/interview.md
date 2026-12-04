@@ -660,4 +660,3 @@ console.log(bubbleSort([2,4,6,1,7,8,4,9,99,6]))
 6. 策略模式
 7. 迭代器模式
 
-<git-talk />

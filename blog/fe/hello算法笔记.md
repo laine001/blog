@@ -435,4 +435,3 @@ elementAddr = firtstElementAddr + elementLength * elementIndex
 
 ## 9. 堆
 
-<git-talk />

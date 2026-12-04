@@ -82,4 +82,3 @@
 <br />
 <img src="/images/z-3.jpg" width="300px" />
 
-<git-talk />

@@ -209,4 +209,3 @@ export const setUrlSearch = (objs = {}) => {
 }
 ```
 
-<git-talk />

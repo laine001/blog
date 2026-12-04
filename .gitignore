@@ -2,4 +2,5 @@ node_modules
 /blog/.vitepress/cache
 /blog/.vitepress/dist
 /blog/.vitepress/.temp
+doc_build
 .workbuddy
