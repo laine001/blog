@@ -4,11 +4,12 @@
   "outputDirectory": "doc_build",
   "installCommand": "pnpm install",
   "framework": null,
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "lainelab.cn" }],
-      "destination": "/lagom.html"
+      "has": [{ "type": "host", "value": "^lainelab\\.cn$" }],
+      "destination": "/lagom.html",
+      "permanent": false
     }
   ]
 }
