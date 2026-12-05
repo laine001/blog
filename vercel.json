@@ -8,7 +8,7 @@
     {
       "source": "/",
       "has": [{ "type": "host", "value": "lainelab.cn" }],
-      "destination": "/lagom"
+      "destination": "/lagom.html"
     }
   ]
 }
