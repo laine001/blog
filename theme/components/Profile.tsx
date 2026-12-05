@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import './Profile.css'
 
 /* ---------- 图标 ---------- */
@@ -208,15 +208,24 @@ export default function Profile() {
     mpCardRef.current?.focus()
   }
 
+  function goAnchor(e: MouseEvent<HTMLAnchorElement>, id: string) {
+    e.preventDefault()
+    e.stopPropagation()
+    const target = document.getElementById(id)
+    if (!target) return
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    window.history.replaceState(null, '', `#${id}`)
+  }
+
   return (
     <div className="profile-root" ref={rootRef} data-theme={night ? 'night' : undefined}>
       <header className="bar">
         <div className="shell bar-inner">
-          <a className="brand" href="#top"><i className="dot" aria-hidden="true" /><span className="txt">Laine</span></a>
+          <a className="brand" href="#top" onClick={(e) => goAnchor(e, 'top')}><i className="dot" aria-hidden="true" /><span className="txt">Laine</span></a>
           <nav className="nav">
-            <a href="#about">关于</a>
-            <a href="#works" className="hide-sm">作品</a>
-            <a href="#contact" className="hide-sm">联系</a>
+            <a href="#about" onClick={(e) => goAnchor(e, 'about')}>关于</a>
+            <a href="#works" className="hide-sm" onClick={(e) => goAnchor(e, 'works')}>作品</a>
+            <a href="#contact" className="hide-sm" onClick={(e) => goAnchor(e, 'contact')}>联系</a>
           </nav>
           <div className="bar-right">
             <button
@@ -249,11 +258,11 @@ export default function Profile() {
               <h1>把想法，做成<br /><span className="hl">看得见</span>的东西。</h1>
               <p className="lede">七个项目，从组件库到内容产品。能公开访问的都留了入口，点开就能看到实物；还没有地址的，就先留个位置。不多做，也不欠做。</p>
               <div className="acts">
-                <a className="btn primary" href="#works">
+                <a className="btn primary" href="#works" onClick={(e) => goAnchor(e, 'works')}>
                   看七件作品
                   <IcoArrowRight />
                 </a>
-                <a className="btn ghost" href="#contact">
+                <a className="btn ghost" href="#contact" onClick={(e) => goAnchor(e, 'contact')}>
                   聊聊
                   <IcoArrowRight />
                 </a>
@@ -275,7 +284,7 @@ export default function Profile() {
               </svg>
 
               <div className="day-rows">
-                <div className="day-row"><span>方向</span><b>前端 · 视觉</b></div>
+                <div className="day-row"><span>方向</span><b>全站 · AI</b></div>
                 <div className="day-row"><span>常用</span><b>React · Node · Python</b></div>
                 <div className="day-row"><span>更新</span><b>2026.11</b></div>
               </div>
@@ -286,7 +295,7 @@ export default function Profile() {
           <section className="stats" aria-label="概览">
             <div className="stat tint-1 rev"><b>7</b><span>件作品 · 全部可看</span></div>
             <div className="stat tint-2 rev"><b>100+</b><span>GitHub stars</span></div>
-            <div className="stat tint-3 rev"><b>JavaScript·Python</b><span>日常工具与栈</span></div>
+            <div className="stat tint-3 rev"><b>JS·Python</b><span>日常工具与栈</span></div>
           </section>
 
           {/* 关于 */}
@@ -481,7 +490,7 @@ export default function Profile() {
 
             <footer>
               <span>© 2026 Laine</span>
-              <a href="#top">回到顶部 ↑</a>
+              <a href="#top" onClick={(e) => goAnchor(e, 'top')}>回到顶部 ↑</a>
             </footer>
           </section>
         </div>

@@ -3,6 +3,17 @@
   var root = document.querySelector('.profile-root')
   if (!root) return
 
+  Array.prototype.slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1)
+      var target = document.getElementById(id)
+      if (!target) return
+      e.preventDefault()
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      history.replaceState(null, '', '#' + id)
+    })
+  })
+
   var nightKey = '__NIGHT_KEY__'
   var isNight = false
   var saved = null

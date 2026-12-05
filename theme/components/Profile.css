@@ -200,7 +200,7 @@
 .profile-root .bar .cta:hover { transform: translateY(-1px); box-shadow: var(--sh-2); }
 .profile-root .bar .cta svg { width: 12px; height: 12px; }
 
-.profile-root main { position: relative; z-index: 1; padding-bottom: 3rem; }
+.profile-root main { position: relative; z-index: 1; padding-bottom: 3rem; scroll-margin-top: 96px; }
 .profile-root section { scroll-margin-top: 96px; }
 
 /* ---------- 首屏 ---------- */
