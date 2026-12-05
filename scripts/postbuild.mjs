@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 const outDir = join(process.cwd(), 'doc_build')
 const indexHtml = join(outDir, 'index.html')
+const indexMd = join(outDir, 'index.md')
 const blogHtml = join(outDir, 'blog.html')
 
 if (!process.env.VERCEL) {
@@ -17,4 +18,5 @@ if (!existsSync(indexHtml)) {
 
 copyFileSync(indexHtml, blogHtml)
 unlinkSync(indexHtml)
-console.log('[postbuild] index.html -> blog.html, root index removed')
+if (existsSync(indexMd)) unlinkSync(indexMd)
+console.log('[postbuild] index.html -> blog.html, root index files removed')
