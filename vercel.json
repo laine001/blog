@@ -1,15 +1,23 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "pnpm build",
+  "buildCommand": "pnpm build && node scripts/postbuild.mjs",
   "outputDirectory": "doc_build",
   "installCommand": "pnpm install",
   "framework": null,
-  "redirects": [
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "^www\\.lainelab\\.cn$" }],
+      "destination": "/lagom.html"
+    },
     {
       "source": "/",
       "has": [{ "type": "host", "value": "^lainelab\\.cn$" }],
-      "destination": "/lagom.html",
-      "permanent": false
+      "destination": "/lagom.html"
+    },
+    {
+      "source": "/",
+      "destination": "/blog.html"
     }
   ]
 }
