@@ -604,12 +604,14 @@
   height: 220px;
   margin: 1.15rem auto .1rem;
   border-radius: 18px;
+  overflow: hidden;
 }
 .profile-root .mp-qr img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  border-radius: 18px;
 }
 .profile-root .modal-x {
   position: absolute;
