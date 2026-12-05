@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import './Lagom.css'
+import './Profile.css'
 
 /* ---------- 图标 ---------- */
 function IcoMoon() {
@@ -103,7 +103,7 @@ function CardBody({ title, kind, desc, tags, url, urlArrow = 'up' }: CardBodyPro
 }
 
 /* ---------- 主组件 ---------- */
-export default function Lagom() {
+export default function Profile() {
   const rootRef = useRef<HTMLDivElement>(null)
   const themeBtnRef = useRef<HTMLButtonElement>(null)
   const mpCardRef = useRef<HTMLButtonElement>(null)
@@ -115,13 +115,13 @@ export default function Lagom() {
 
   /* Rspress 对 blank 页会用站点 title 覆盖 frontmatter，这里设回本页标题 */
   useEffect(() => {
-    document.title = 'Laine — Portfolio · Lagom'
+    document.title = 'Laine — Portfolio · Profile'
   }, [])
 
   /* 主题：读取本地偏好 / 系统偏好 */
   useEffect(() => {
     let saved: string | null = null
-    try { saved = window.localStorage.getItem('laine-night') } catch { /* 隐私模式忽略 */ }
+    try { saved = window.localStorage.getItem('profile-night') } catch { /* 隐私模式忽略 */ }
     const initial = saved ? saved === 'night' : window.matchMedia('(prefers-color-scheme: dark)').matches
     setNight(initial)
   }, [])
@@ -137,7 +137,7 @@ export default function Lagom() {
   function toggleTheme() {
     const next = !night
     setNight(next)
-    try { window.localStorage.setItem('laine-night', next ? 'night' : 'day') } catch { /* 忽略 */ }
+    try { window.localStorage.setItem('profile-night', next ? 'night' : 'day') } catch { /* 忽略 */ }
   }
 
   /* 入场动画：IntersectionObserver */
@@ -209,7 +209,7 @@ export default function Lagom() {
   }
 
   return (
-    <div className="lagom-root" ref={rootRef} data-theme={night ? 'night' : undefined}>
+    <div className="profile-root" ref={rootRef} data-theme={night ? 'night' : undefined}>
       <header className="bar">
         <div className="shell bar-inner">
           <a className="brand" href="#top"><i className="dot" aria-hidden="true" /><span className="txt">Laine</span></a>
@@ -245,7 +245,7 @@ export default function Lagom() {
           {/* 首屏 */}
           <section className="hero" aria-label="简介">
             <div className="rev">
-              <span className="label">Portfolio — Lagom · 2026</span>
+              <span className="label">Portfolio — Profile · 2026</span>
               <h1>把想法，做成<br /><span className="hl">看得见</span>的东西。</h1>
               <p className="lede">七个项目，从组件库到内容产品。能公开访问的都留了入口，点开就能看到实物；还没有地址的，就先留个位置。不多做，也不欠做。</p>
               <div className="acts">
@@ -271,7 +271,7 @@ export default function Lagom() {
                 <path className="track" d="M18 112C60 34 260 34 302 112" />
                 <line className="horizon" x1="6" y1="112" x2="314" y2="112" />
                 <circle className="sun" cx="228" cy="55" r="9" />
-                <circle cx="228" cy="55" r="16" fill="none" stroke="rgba(63,109,142,.22)" strokeWidth={1.4} />
+                <circle cx="228" cy="55" r="16" fill="none" stroke="rgba(5,150,105,.22)" strokeWidth={1.4} />
               </svg>
 
               <div className="day-rows">
@@ -296,7 +296,7 @@ export default function Lagom() {
                 <span className="label">01 — Om / 关于</span>
                 <h2>不多做，也不欠做。</h2>
               </div>
-              <span className="meta">Lagom / 刚好</span>
+              <span className="meta">Profile / 刚好</span>
             </div>
 
             <div className="about-grid">
@@ -381,14 +381,14 @@ export default function Lagom() {
                 />
               </button>
 
-              <a className="card rev" href="https://emoji.ikuncool.top/" target="_blank" rel="noopener">
+              <a className="card rev" href="https://emoji.lainelab.cn/" target="_blank" rel="noopener">
                 <Cover cls="c4" label="Symbol Library" badge="已上线" num="04" />
                 <CardBody
                   title="emoji 博物馆"
                   kind="Tools"
                   desc="完整收录 emoji，支持一键复制与本地收藏。把零散的符号整理成一份可检索、可带走的清单。"
                   tags={['emoji', '本地收藏', '检索']}
-                  url="emoji.ikuncool.top"
+                  url="emoji.lainelab.cn"
                 />
               </a>
 
@@ -404,14 +404,14 @@ export default function Lagom() {
                 />
               </div>
 
-              <a className="card rev" href="https://blog.ikuncool.top/" target="_blank" rel="noopener">
+              <a className="card rev" href="https://blog.lainelab.cn/" target="_blank" rel="noopener">
                 <Cover cls="c6" label="Journal" badge="已上线" num="06" />
                 <CardBody
                   title="个人博客"
                   kind="Blog"
                   desc="记录前端、与生活的技术博客。基于 VitePress，自定义主题、组件与动效，也是这个页面所在的地方。"
                   tags={['VitePress', 'Markdown', '静态站点']}
-                  url="blog.ikuncool.top"
+                  url="blog.lainelab.cn"
                 />
               </a>
 
@@ -427,7 +427,7 @@ export default function Lagom() {
               </a>
             </div>
 
-            {/* Lagom 流程 */}
+            {/* Profile 流程 */}
             <div className="steps">
               <div className="step rev"><b>01</b><h3>先问为什么</h3><p>把要解决的问题写清楚，再动手，避免把界面做成清单。</p></div>
               <div className="step rev"><b>02</b><h3>结构先行</h3><p>层级、间距、命名先定下来，样式只是最后一步。</p></div>
@@ -456,7 +456,7 @@ export default function Lagom() {
                     GitHub / LAINE001
                     <IcoArrowUpRight />
                   </a>
-                  <a className="btn ghost" href="https://blog.ikuncool.top/" target="_blank" rel="noopener">
+                  <a className="btn ghost" href="https://blog.lainelab.cn/" target="_blank" rel="noopener">
                     去博客看看
                     <IcoArrowRight />
                   </a>
@@ -468,8 +468,8 @@ export default function Lagom() {
                   <span className="l"><b>GitHub</b><span>LAINE001</span></span>
                   <IcoArrowUpRight />
                 </a>
-                <a className="k-row" href="https://blog.ikuncool.top/" target="_blank" rel="noopener">
-                  <span className="l"><b>技术博客</b><span>blog.ikuncool.top</span></span>
+                <a className="k-row" href="https://blog.lainelab.cn/" target="_blank" rel="noopener">
+                  <span className="l"><b>技术博客</b><span>blog.lainelab.cn</span></span>
                   <IcoArrowUpRight />
                 </a>
                 <a className="k-row" href="https://laine001.github.io/ikun-ui/" target="_blank" rel="noopener">

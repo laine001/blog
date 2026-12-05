@@ -1,6 +1,6 @@
-/* Lagom 静态页交互：替代 Rspress 客户端 JS，避免路由把页面覆盖成博客首页 */
+/* Profile 静态页交互：替代 Rspress 客户端 JS，避免路由把页面覆盖成博客首页 */
 ;(function () {
-  var root = document.querySelector('.lagom-root')
+  var root = document.querySelector('.profile-root')
   if (!root) return
 
   var nightKey = '__NIGHT_KEY__'

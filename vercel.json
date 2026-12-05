@@ -8,12 +8,12 @@
     {
       "source": "/",
       "has": [{ "type": "host", "value": "^www\\.lainelab\\.cn$" }],
-      "destination": "/lagom.html"
+      "destination": "/profile.html"
     },
     {
       "source": "/",
       "has": [{ "type": "host", "value": "^lainelab\\.cn$" }],
-      "destination": "/lagom.html"
+      "destination": "/profile.html"
     },
     {
       "source": "/",
