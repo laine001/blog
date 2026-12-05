@@ -385,8 +385,8 @@ export default function Profile() {
                   kind="WeChat"
                   desc="收录美食博主亲测过、值得一去的宝藏小店，按街区与品类整理，翻一翻就知道下一家去哪。"
                   tags={['微信', '探店', '收藏']}
-                  url="查看小程序"
-                  urlArrow="expand"
+                  url="扫码使用"
+                  urlArrow="scan"
                 />
               </button>
 
