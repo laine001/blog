@@ -515,8 +515,7 @@ export default function Profile() {
           <h3 id="mpTitle">跟着博主去探店</h3>
           <p>美食博主亲测的宝藏小店，按街区与品类收好，扫码打开就能跟着逛。</p>
           <div className="mp-qr">
-            <span>小程序码</span>
-            <small>待补充</small>
+            <img src="/tandian.jpg" alt="跟着博主去探店小程序码" />
           </div>
         </div>
       </div>

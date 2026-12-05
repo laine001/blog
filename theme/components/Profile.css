@@ -600,19 +600,17 @@
 .profile-root .modal-panel h3 { margin: .5rem 0 .35rem; font-size: 1.18rem; }
 .profile-root .modal-panel p { margin: 0 auto; max-width: 30ch; font-size: .82rem; line-height: 1.75; color: var(--muted); }
 .profile-root .mp-qr {
-  width: 180px;
-  height: 180px;
+  width: 220px;
+  height: 220px;
   margin: 1.15rem auto .1rem;
-  display: grid;
-  place-content: center;
-  gap: .25rem;
-  border: 1px dashed var(--line-2);
   border-radius: 18px;
-  background: var(--surface-2);
-  color: var(--faint);
 }
-.profile-root .mp-qr span { font-family: var(--mono); font-size: .6rem; letter-spacing: .16em; }
-.profile-root .mp-qr small { font-size: .66rem; }
+.profile-root .mp-qr img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .profile-root .modal-x {
   position: absolute;
   top: .7rem; right: .7rem;
